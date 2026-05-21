@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane prefHeight="223.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.projeto.controller.BucarTurmaController">
+   <children>
+      <Button layoutX="376.0" layoutY="60.0" mnemonicParsing="false" onAction="#onBuscarClicked" text="Buscar" />
+      <Label layoutX="51.0" layoutY="64.0" text="Digite o codigo da turma" />
+      <TextField fx:id="codigoTurma" layoutX="194.0" layoutY="60.0" />
+      <Label fx:id="nomeTurma" layoutX="229.0" layoutY="112.0" prefHeight="17.0" prefWidth="79.0" />
+      <Button layoutX="451.0" layoutY="60.0" mnemonicParsing="false" onAction="#onDeletarClicked" text="Deletar" />
+   </children>
+</AnchorPane>
