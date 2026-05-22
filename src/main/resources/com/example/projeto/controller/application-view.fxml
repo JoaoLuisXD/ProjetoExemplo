@@ -17,7 +17,7 @@
           </Menu>
           <Menu mnemonicParsing="false" text="Aluno">
             <items>
-              <MenuItem mnemonicParsing="false" text="Delete" />
+              <MenuItem mnemonicParsing="false" onAction="#onCadastrarAlunoClick" text="Cadastrar" />
             </items>
           </Menu>
         </menus>

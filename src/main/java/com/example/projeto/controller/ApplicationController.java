@@ -23,11 +23,17 @@ import java.util.ResourceBundle;
 public class ApplicationController {
     @FXML
     protected void onBuscarTurmaClick(){
-        Application.criarTela("buscar-turma-view.fxml");
+        Application.criarTela("controller/buscar-turma-view.fxml");
     }
 
     @FXML
     protected void onCadastrarTurmaClick(){
-        Application.criarTela("cadastrar-turma-view.fxml");
+        Application.criarTela("controller/cadastrar-turma-view.fxml");
     }
+
+    @FXML
+    protected void onCadastrarAlunoClick(){
+        Application.criarTela("controller/cadastrar-aluno-view.fxml");
+    }
+
 }

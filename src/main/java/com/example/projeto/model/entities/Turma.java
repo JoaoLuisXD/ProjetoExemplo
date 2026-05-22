@@ -9,6 +9,8 @@ public class Turma {
         this.nome = nome;
     }
 
+    public Turma(){}
+
     public Turma(String nome){
         this.nome = nome;
     }

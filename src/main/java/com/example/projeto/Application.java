@@ -11,7 +11,7 @@ public class Application extends javafx.application.Application {
     private static Scene scene;
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("application-view.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Application.class.getResource("controller/application-view.fxml"));
         scene = new Scene(fxmlLoader.load());
         stage.setTitle("Pagina Inicial");
         stage.setScene(scene);
