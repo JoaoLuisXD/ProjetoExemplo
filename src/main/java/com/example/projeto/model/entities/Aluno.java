@@ -9,6 +9,13 @@ public class Aluno {
     private byte[] foto;
     private Turma turma;
 
+    public Aluno(String nome) {
+        this.nome = nome;
+    }
+    public Aluno(){
+
+    }
+
     public int getMatricula() {
         return matricula;
     }
