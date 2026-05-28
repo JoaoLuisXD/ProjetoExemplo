@@ -23,6 +23,6 @@
             <Image url="@../../../../imagens/imagem.png" />
          </image>
       </ImageView>
-      <Button layoutX="198.0" layoutY="361.0" mnemonicParsing="false" onAction="#onCadastrarAlunoClicked" text="Cadastrar" />
+      <Button layoutX="198.0" layoutY="361.0" mnemonicParsing="false" onAction="#onCadastrarCliked" text="Cadastrar" />
    </children>
 </AnchorPane>

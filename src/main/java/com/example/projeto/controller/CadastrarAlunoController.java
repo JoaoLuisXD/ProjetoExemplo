@@ -17,7 +17,9 @@ import javafx.scene.image.ImageView;
 import javafx.stage.FileChooser;
 
 import java.io.File;
+import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -35,17 +37,19 @@ public class CadastrarAlunoController implements Initializable {
     @FXML
     private ImageView foto;
 
+    File file;
+
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         List<Turma> lista_turmas = DaoFactory.createTurmaDao().findAll();
-        List<String> nome_turmas = new ArrayList<>();
+        List<Integer> codigo_turmas = new ArrayList<>();
 
         for(Turma nome: lista_turmas){
-            nome_turmas.add(nome.getNome());
+            codigo_turmas.add(nome.getId_turma());
         }
 
-        ObservableList obs = FXCollections.observableArrayList(nome_turmas);
+        ObservableList obs = FXCollections.observableArrayList(codigo_turmas);
 
         turmas.setItems(obs);
     }
@@ -53,7 +57,7 @@ public class CadastrarAlunoController implements Initializable {
     @FXML
     protected void onImageClick(){
         FileChooser fc = new FileChooser();
-        File file = fc.showOpenDialog(Application.getScene().getWindow());
+        file = fc.showOpenDialog(Application.getScene().getWindow());
 
         if (file != null){
             foto.setImage(new Image(file.toURI().toString()));
@@ -61,13 +65,22 @@ public class CadastrarAlunoController implements Initializable {
     }
 
     @FXML
-    protected void onCadastrarAlunoClicked(){//feito sem Marciano(fora de sala) para teste
-        Aluno a = new Aluno(nome.getText());
+    protected void onCadastrarCliked(){
+        Aluno a = new Aluno();
+        a.setNome(nome.getText());
+        a.setDataNascimento(dataNascimento.getValue());
+        byte[] arquivo = new byte[0];
+        try {
+            arquivo = Files.readAllBytes(file.toPath());
+        }
+        catch (IOException e){
+            throw new RuntimeException(e);
+        }
+        a.setFoto(arquivo);
+        Integer codigo = Integer.parseInt(String.valueOf(turmas.getValue()));
+        Turma t = DaoFactory.createTurmaDao().findByID(codigo);
+        a.setTurma(t);
         DaoFactory.createAlunoDao().inserir(a);
-        Alert alerta = new Alert(Alert.AlertType.INFORMATION);
-        alerta.show();
-        alerta.setTitle("Cadastro");
-        alerta.setContentText("Cadastro com Sucesso!");
-        nome.setText("");
+        System.out.println("Aluno cadastrado com sucesso");
     }
 }
